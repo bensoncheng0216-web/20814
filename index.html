@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>3D 五子棋</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div id="canvas-container"></div>
+
+<div id="ui">
+    <div id="top-bar">
+        <div class="panel" id="info-panel">
+            <div class="label">當前玩家</div>
+            <div id="current-player-display">
+                <span class="player-dot dot-black" id="player-dot"></span>
+                <span id="player-name">黑方</span>
+            </div>
+            <div id="status-text"></div>
+        </div>
+
+        <div class="panel" id="layer-panel">
+            <div class="label">顯示平面（Z 軸切片）</div>
+            <div class="layer-buttons">
+                <button class="layer-btn all-btn active" data-layer="all">全部</button>
+                <button class="layer-btn" data-layer="0">Z=0</button>
+                <button class="layer-btn" data-layer="1">Z=1</button>
+                <button class="layer-btn" data-layer="2">Z=2</button>
+                <button class="layer-btn" data-layer="3">Z=3</button>
+                <button class="layer-btn" data-layer="4">Z=4</button>
+            </div>
+        </div>
+
+        <div class="panel" id="hint-panel">
+            <div>拖曳 — 旋轉視角</div>
+            <div>滾輪 — 縮放</div>
+            <div>座標範圍：0 – 4</div>
+        </div>
+    </div>
+
+    <div id="bottom-bar">
+        <div class="panel" id="input-panel">
+            <div class="coord-group">
+                <span class="coord-label cx">X</span>
+                <input class="coord-input" id="input-x" type="number" min="0" max="4" placeholder="0">
+            </div>
+            <div class="coord-group">
+                <span class="coord-label cy">Y</span>
+                <input class="coord-input" id="input-y" type="number" min="0" max="4" placeholder="0">
+            </div>
+            <div class="coord-group">
+                <span class="coord-label cz">Z</span>
+                <input class="coord-input" id="input-z" type="number" min="0" max="4" placeholder="0">
+            </div>
+            <button id="place-btn">落子</button>
+            <button id="reset-btn">重開</button>
+        </div>
+    </div>
+</div>
+
+<div id="error-msg"></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="game.js"></script>
+</body>
+</html>
